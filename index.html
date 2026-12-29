@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year Dinner - Sheikh House</title>
+<style>
+body{margin:0;background:#0b1030;color:#f6e7c1;font-family:Georgia,serif;text-align:center}
+section{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
+h1{font-size:40px;color:#d4af37}
+a,button{background:#d4af37;color:#0b1030;border:0;border-radius:30px;padding:14px 28px;font-size:16px;text-decoration:none}
+#main{display:none}
+</style>
+</head>
+<body>
+<section id="cover">
+  <p>🎆 Aap ko dawat hai 🎆</p>
+  <h1>New Year<br>Dinner Party</h1>
+  <button onclick="openCard()">Open Invitation</button>
+</section>
 
+<div id="main">
+  <section>
+    <p>Assalam-o-Alaikum</p>
+    <h1>Sheikh House</h1>
+    <p>Naye saal ki khushi mein<br>aap ko dinner par dawat dete hain</p>
+    <p><b>31 December 2026, 8:00 PM</b></p>
+    <h2 id="timer"></h2>
+    <p>Dawat dene wale:<br><b>Arsalan &amp; Zunaira</b></p>
+  </section>
+  <section>
+    <h2>📍 Address</h2>
+    <p>Sheikh House<br>Chinnar Residencia, Islamabad</p>
+    <a href="https://maps.app.goo.gl/oVm7QfUhZwW2XCoj8?g_st=ac">Location dekhein</a>
+    <p>Aap ka intezar rahega!</p>
+  </section>
+</div>
+
+<script>
+function openCard(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('main').style.display='block';
+}
+const date=new Date('2026-12-31T20:00:00+05:00');
+function tick(){
+  const s=Math.max(0,Math.floor((date-new Date())/1000));
+  document.getElementById('timer').textContent=
+    Math.floor(s/86400)+" din "+Math.floor(s%86400/3600)+" ghante "+Math.floor(s%3600/60)+" minute";
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
